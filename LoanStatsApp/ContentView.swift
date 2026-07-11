@@ -6,16 +6,29 @@
 //
 
 import SwiftUI
+import Authenticator
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        Authenticator { state in
+            VStack(spacing: 0) {
+                HStack {
+                    Text("LoanStatsApp")
+                        .font(.headline)
+                        .foregroundColor(.primary)
+                    Spacer()
+                    Button("Sign out") {
+                        Task {
+                            await state.signOut()
+                        }
+                    }
+                    .buttonStyle(.bordered)
+                }
+                .padding([.horizontal, .top])
+
+                LoanCalculatorView()
+            }
         }
-        .padding()
     }
 }
 

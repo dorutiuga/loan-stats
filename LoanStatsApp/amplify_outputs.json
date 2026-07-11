@@ -1,0 +1,476 @@
+{
+  "auth": {
+    "user_pool_id": "eu-central-1_vpD8hHh1f",
+    "aws_region": "eu-central-1",
+    "user_pool_client_id": "7rehj7bt8qklm7pv6s4ou8sel3",
+    "identity_pool_id": "eu-central-1:4d6dd295-d310-4819-afde-f7443165e062",
+    "mfa_methods": [],
+    "standard_required_attributes": [
+      "email"
+    ],
+    "username_attributes": [
+      "email"
+    ],
+    "user_verification_types": [
+      "email"
+    ],
+    "groups": [],
+    "mfa_configuration": "NONE",
+    "password_policy": {
+      "min_length": 8,
+      "require_lowercase": true,
+      "require_numbers": true,
+      "require_symbols": true,
+      "require_uppercase": true
+    },
+    "unauthenticated_identities_enabled": true
+  },
+  "data": {
+    "url": "https://ps7ekxbh3rde7biqc6up67j52q.appsync-api.eu-central-1.amazonaws.com/graphql",
+    "aws_region": "eu-central-1",
+    "default_authorization_type": "AMAZON_COGNITO_USER_POOLS",
+    "authorization_types": [
+      "AWS_IAM"
+    ],
+    "model_introspection": {
+      "version": 1,
+      "models": {
+        "Loan": {
+          "name": "Loan",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "loanName": {
+              "name": "loanName",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "principal": {
+              "name": "principal",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "remainingPrincipal": {
+              "name": "remainingPrincipal",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "interest": {
+              "name": "interest",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "rateChangeAfter": {
+              "name": "rateChangeAfter",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "newInterest": {
+              "name": "newInterest",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "insuranceType": {
+              "name": "insuranceType",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "insuranceValue": {
+              "name": "insuranceValue",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "dueDate": {
+              "name": "dueDate",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalMonths": {
+              "name": "totalMonths",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "remainingMonths": {
+              "name": "remainingMonths",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "schedule": {
+              "name": "schedule",
+              "isArray": true,
+              "type": {
+                "nonModel": "ScheduleDetails"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": false
+            },
+            "currentMonthIndex": {
+              "name": "currentMonthIndex",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "isActive": {
+              "name": "isActive",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": true,
+              "attributes": []
+            },
+            "startDate": {
+              "name": "startDate",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "payments": {
+              "name": "payments",
+              "isArray": true,
+              "type": {
+                "nonModel": "Payment"
+              },
+              "isRequired": false,
+              "attributes": [],
+              "isArrayNullable": false
+            },
+            "endEarlyGoal": {
+              "name": "endEarlyGoal",
+              "isArray": false,
+              "type": {
+                "nonModel": "LoanEndEarlyGoal"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "loanStats": {
+              "name": "loanStats",
+              "isArray": false,
+              "type": {
+                "nonModel": "LoanStats"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "createdAt": {
+              "name": "createdAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "AWSDateTime",
+              "isRequired": false,
+              "attributes": [],
+              "isReadOnly": true
+            }
+          },
+          "syncable": true,
+          "pluralName": "Loans",
+          "attributes": [
+            {
+              "type": "model",
+              "properties": {}
+            },
+            {
+              "type": "auth",
+              "properties": {
+                "rules": [
+                  {
+                    "provider": "userPools",
+                    "ownerField": "owner",
+                    "allow": "owner",
+                    "identityClaim": "cognito:username",
+                    "operations": [
+                      "create",
+                      "update",
+                      "delete",
+                      "read"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "primaryKeyInfo": {
+            "isCustomPrimaryKey": false,
+            "primaryKeyFieldName": "id",
+            "sortKeyFieldNames": []
+          }
+        }
+      },
+      "enums": {
+        "PaymentMethod": {
+          "name": "PaymentMethod",
+          "values": [
+            "DUE_DATE",
+            "EARLY_PAYMENT"
+          ]
+        }
+      },
+      "nonModels": {
+        "SchedulePaidInfo": {
+          "name": "SchedulePaidInfo",
+          "fields": {
+            "status": {
+              "name": "status",
+              "isArray": false,
+              "type": "Boolean",
+              "isRequired": true,
+              "attributes": []
+            },
+            "paidMethod": {
+              "name": "paidMethod",
+              "isArray": false,
+              "type": {
+                "enum": "PaymentMethod"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "paidDate": {
+              "name": "paidDate",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "paidAmount": {
+              "name": "paidAmount",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "ScheduleDetails": {
+          "name": "ScheduleDetails",
+          "fields": {
+            "month": {
+              "name": "month",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "payment": {
+              "name": "payment",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "interestPaid": {
+              "name": "interestPaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "principalPaid": {
+              "name": "principalPaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "balance": {
+              "name": "balance",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "totalPayment": {
+              "name": "totalPayment",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "insurancePaid": {
+              "name": "insurancePaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "duePaymentDate": {
+              "name": "duePaymentDate",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "paid": {
+              "name": "paid",
+              "isArray": false,
+              "type": {
+                "nonModel": "SchedulePaidInfo"
+              },
+              "isRequired": true,
+              "attributes": []
+            },
+            "suggestedMonthlyExtra": {
+              "name": "suggestedMonthlyExtra",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "Payment": {
+          "name": "Payment",
+          "fields": {
+            "id": {
+              "name": "id",
+              "isArray": false,
+              "type": "ID",
+              "isRequired": true,
+              "attributes": []
+            },
+            "date": {
+              "name": "date",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            },
+            "amount": {
+              "name": "amount",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "monthIndex": {
+              "name": "monthIndex",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "paidMethod": {
+              "name": "paidMethod",
+              "isArray": false,
+              "type": {
+                "enum": "PaymentMethod"
+              },
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "LoanEndEarlyGoal": {
+          "name": "LoanEndEarlyGoal",
+          "fields": {
+            "years": {
+              "name": "years",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "targetMonths": {
+              "name": "targetMonths",
+              "isArray": false,
+              "type": "Int",
+              "isRequired": true,
+              "attributes": []
+            },
+            "suggestedMonthlyExtra": {
+              "name": "suggestedMonthlyExtra",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "updatedAt": {
+              "name": "updatedAt",
+              "isArray": false,
+              "type": "String",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        },
+        "LoanStats": {
+          "name": "LoanStats",
+          "fields": {
+            "principalPaid": {
+              "name": "principalPaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "interestPaid": {
+              "name": "interestPaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "interestSaved": {
+              "name": "interestSaved",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "insurancePaid": {
+              "name": "insurancePaid",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            },
+            "insuranceSaved": {
+              "name": "insuranceSaved",
+              "isArray": false,
+              "type": "Float",
+              "isRequired": true,
+              "attributes": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "1.4"
+}

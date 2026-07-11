@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		983FA28F30014BA500ACDF4E /* Authenticator in Frameworks */ = {isa = PBXBuildFile; productRef = 983FA28E30014BA500ACDF4E /* Authenticator */; };
+		987CE6DE3001545000385436 /* AWSAPIPlugin in Frameworks */ = {isa = PBXBuildFile; productRef = 987CE6DD3001545000385436 /* AWSAPIPlugin */; };
+		987CE6E730015F5F00385436 /* AWSPluginsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 987CE6E630015F5F00385436 /* AWSPluginsCore */; };
+		987CE6E93001643E00385436 /* Amplify in Frameworks */ = {isa = PBXBuildFile; productRef = 987CE6E83001643E00385436 /* Amplify */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		98ECA89C30014399004D5839 /* LoanStatsApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LoanStatsApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -23,16 +30,28 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				987CE6DE3001545000385436 /* AWSAPIPlugin in Frameworks */,
+				987CE6E93001643E00385436 /* Amplify in Frameworks */,
+				983FA28F30014BA500ACDF4E /* Authenticator in Frameworks */,
+				987CE6E730015F5F00385436 /* AWSPluginsCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		987CE6DC3001545000385436 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		98ECA89330014399004D5839 = {
 			isa = PBXGroup;
 			children = (
 				98ECA89E30014399004D5839 /* LoanStatsApp */,
+				987CE6DC3001545000385436 /* Frameworks */,
 				98ECA89D30014399004D5839 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -65,6 +84,10 @@
 			);
 			name = LoanStatsApp;
 			packageProductDependencies = (
+				983FA28E30014BA500ACDF4E /* Authenticator */,
+				987CE6DD3001545000385436 /* AWSAPIPlugin */,
+				987CE6E630015F5F00385436 /* AWSPluginsCore */,
+				987CE6E83001643E00385436 /* Amplify */,
 			);
 			productName = LoanStatsApp;
 			productReference = 98ECA89C30014399004D5839 /* LoanStatsApp.app */;
@@ -94,6 +117,10 @@
 			);
 			mainGroup = 98ECA89330014399004D5839;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				983FA28D30014BA500ACDF4E /* XCRemoteSwiftPackageReference "amplify-ui-swift-authenticator" */,
+				983FA29030014CEB00ACDF4E /* XCRemoteSwiftPackageReference "amplify-swift" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 98ECA89D30014399004D5839 /* Products */;
 			projectDirPath = "";
@@ -270,7 +297,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -302,7 +329,7 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
@@ -332,6 +359,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		983FA28D30014BA500ACDF4E /* XCRemoteSwiftPackageReference "amplify-ui-swift-authenticator" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/aws-amplify/amplify-ui-swift-authenticator";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.3.1;
+			};
+		};
+		983FA29030014CEB00ACDF4E /* XCRemoteSwiftPackageReference "amplify-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/aws-amplify/amplify-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.58.4;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		983FA28E30014BA500ACDF4E /* Authenticator */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 983FA28D30014BA500ACDF4E /* XCRemoteSwiftPackageReference "amplify-ui-swift-authenticator" */;
+			productName = Authenticator;
+		};
+		987CE6DD3001545000385436 /* AWSAPIPlugin */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 983FA29030014CEB00ACDF4E /* XCRemoteSwiftPackageReference "amplify-swift" */;
+			productName = AWSAPIPlugin;
+		};
+		987CE6E630015F5F00385436 /* AWSPluginsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 983FA29030014CEB00ACDF4E /* XCRemoteSwiftPackageReference "amplify-swift" */;
+			productName = AWSPluginsCore;
+		};
+		987CE6E83001643E00385436 /* Amplify */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 983FA29030014CEB00ACDF4E /* XCRemoteSwiftPackageReference "amplify-swift" */;
+			productName = Amplify;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 98ECA89430014399004D5839 /* Project object */;
 }
